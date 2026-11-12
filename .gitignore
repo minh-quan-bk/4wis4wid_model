@@ -1,0 +1,56 @@
+# Compiled model files (binary format)
+*.slx.bak
+*.slxc
+
+# Simulink Project directories (generated during compilation)
+_slprj/
+_jitprj/
+_sfprj/
+
+# Model cache and temporary files
+*.mcd
+*.mdl
+*.sys
+*.csv
+*~
+.#*
+
+# Generated plots and logs
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.fig
+*_log.m
+qtilde_log.mat
+sim/*.log
+sim/*.mat
+
+# MATLAB workspace
+.mat
+
+# Editor backup files
+*.bkp
+*.zip
+
+# Lock files (Windows)
+*.lck
+.lock
+
+# Build artifacts
+build/*
+target_files/
+rtw/
+slprj/
+
+# IDE settings (personal preference)
+*.pref
+*.mprc
+.settings/
+
+# Debug information
+*.db
+*.dta
+
+# Package cache (compiled to speed up loading)
+*.pkg
