@@ -54,3 +54,6 @@ slprj/
 
 # Package cache (compiled to speed up loading)
 *.pkg
+
+.claude/
+Docs/

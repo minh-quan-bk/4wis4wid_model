@@ -46,6 +46,28 @@ new_model/
 2. Run `init_4WIS4WID.m` to initialize the model
 3. Use `run_all_cases.m` to execute all simulation cases
 
+## Simulation Scenarios
+
+Select with `sim_case = '<name>'; init_4WIS4WID; out = sim('Lee_4WIS4WID');`
+
+| `sim_case` | Description |
+|---|---|
+| `straight_a` … `straight_d` | Paper Fig. 4/5, straight line from 4 initial poses |
+| `circle`, `circle_pi` | Paper Fig. 6/8, SMC vs PI |
+| `rose` | Paper Fig. 7 |
+| `square` | 4 × 4 m square, sharp 90° corners (stop on the vertex, turn the body, go), 2 laps |
+| `zigzag` | Open zig-zag, 106° turns, 0.25 m fillets |
+| `warehouse` | Serpentine pick route through 3 rack aisles (heading follows the path) |
+| `warehouse_crab` | Same route with constant heading: pure 4WIS crab motion |
+| `racing` | Closed circuit (sweeper, hairpin, chicane), up to 2.5 m/s, 2 laps |
+
+The extra scenarios are produced by `pathTrajectory.m`: waypoints → corner
+fillets → curvature/acceleration-limited speed profile → Gaussian smoothing in
+time, which yields consistent `qd`, `qd_dot`, `qd_ddot` (including
+θ̈_d for the Eq. 28 feed-forward). To add your own, add a `case` in
+`init_4WIS4WID.m` with a `spec` struct (see the help of `pathTrajectory`).
+`run_all_cases.m` runs them (`run_extra = true`) and prints RMS tracking errors.
+
 ## Build Instructions
 
 To rebuild the Simulink model:

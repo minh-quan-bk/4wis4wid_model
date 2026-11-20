@@ -12,10 +12,10 @@
 % Then:    run_all_cases                 % runs all paper cases, plots Figs. 4-8
 % Single case:  sim_case = 'rose'; init_4WIS4WID; out = sim('Lee_4WIS4WID');
 
-model = 'Lee_4WIS4WID_straight_b';
+model = 'Lee_4WIS4WID';
 
 %% 0. Parameters must exist before the MATLAB Function blocks compile
-if ~exist('sim_case', 'var'), sim_case = 'straight_b'; end
+if ~exist('sim_case', 'var'), sim_case = 'zigzag'; end
 init_4WIS4WID;
 
 %% 1. Fresh, empty model
