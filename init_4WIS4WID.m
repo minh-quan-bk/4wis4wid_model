@@ -39,7 +39,7 @@ Tf_d = 0.01;          % time constant of filtered derivative s/(Tf_d*s+1) for nu
 %  Extra scenarios (built by pathTrajectory.m, T_sim set by the path):
 %   'square'         -> 4 x 4 m square, sharp 90 deg corners (stop-and-turn), 2 laps
 %   'zigzag'         -> open zig-zag, 106 deg turns
-%   'warehouse'      -> serpentine pick route through 3 rack aisles
+%   'warehouse'      -> serpentine pick route through 3 rack aisles, sharp 90 deg corners
 %   'warehouse_crab' -> same route, constant heading (pure 4WIS crab motion)
 %   'racing'         -> closed circuit: straights, hairpins, chicane, 2 laps
 % (run_all_cases.m sets sim_case before calling this file)
@@ -100,8 +100,11 @@ switch lower(sim_case)
     case 'warehouse'
         path_type = 'waypoints';
         spec = struct('waypoints', warehouse_route, ...
-            'closed', false, 'corner_radius', 0.5, ...
-            'v_max', 1.2, 'a_lat', 0.6, 'a_lon', 0.8);
+            'closed', false, 'corner_radius', 0, ...  % 0 = sharp 90 deg corner
+            'v_max', 1.2, 'a_lat', 0.6, 'a_lon', 0.8, ...
+            'corner_stop', true, 'dwell', 0.8, 'turn_overlap', 0.8);
+        % Stop on each aisle corner, rotate the body by 90 deg in place
+        % (overlapping the braking / restart, see pathTrajectory.m), go on.
         q0(1:3) = [-0.5; -0.5; pi/4];
         params.Dvec = ones(8,1);
         scene_obstacles = racks;
