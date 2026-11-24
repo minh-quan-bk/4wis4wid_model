@@ -238,6 +238,12 @@ function ensureLogging(model)
     end
     changed = false;
     kin = [model '/Kinematic Controller'];
+    % Models from the current build_4WIS4WID_model group the blocks into
+    % subsystems (Kinematic Controller is then a plain subsystem) and
+    % already contain every logging block: nothing to patch.
+    if ~strcmp(get_param(kin, 'SFBlockType'), 'MATLAB Function')
+        return
+    end
 
     % ---- 1. q_tilde output on the Kinematic Controller
     rt = sfroot;
